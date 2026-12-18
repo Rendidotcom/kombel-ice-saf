@@ -51,11 +51,13 @@ text-align:center;
 margin-bottom:20px;
 }
 
+.card,
 form{
 background:#fff;
 padding:25px;
 border-radius:10px;
 box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-bottom:20px;
 }
 
 .info{
@@ -103,6 +105,19 @@ background:#999;
 cursor:not-allowed;
 }
 
+.logout-btn{
+background:#dc3545;
+margin-top:0;
+margin-bottom:15px;
+padding:10px;
+font-size:14px;
+}
+
+.hidden{
+display:none;
+}
+
+#authStatus,
 #status{
 margin-top:15px;
 text-align:center;
@@ -162,6 +177,20 @@ color:black;
 
 <h1>Upload Flyer ICE SAF</h1>
 
+<div id="authSection" class="card">
+<div id="authInfo" class="info">Memeriksa status akses admin...</div>
+<form id="authForm">
+<label id="authLabel" for="adminPasscode">Passcode Admin</label>
+<input type="password" id="adminPasscode" autocomplete="current-password" required>
+<button type="submit" id="authSubmitBtn">Masuk Admin</button>
+</form>
+<div id="authStatus"></div>
+</div>
+
+<div id="protectedSection" class="hidden">
+
+<button type="button" id="logoutBtn" class="logout-btn">🔒 Keluar Sesi Admin</button>
+
 <form id="uploadForm">
 
 <div class="info">
@@ -182,7 +211,7 @@ required>
 <label>Upload Flyer</label> <input
 type="file"
 id="foto"
-accept="image/*"
+accept="image/jpeg,image/png,image/webp"
 required>
 
 <button
@@ -215,6 +244,8 @@ class="result-btn"
 id="downloadBtn"
 type="button">
 🔽 Unduh Sertifikat </button>
+
+</div>
 
 </div>
 

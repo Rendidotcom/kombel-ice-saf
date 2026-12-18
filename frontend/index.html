@@ -124,7 +124,7 @@ button:disabled{
 
     <button
         id="downloadBtn"
-        onclick="downloadCertificate()">
+        type="button">
         Cek & Download Sertifikat
     </button>
 
@@ -132,99 +132,7 @@ button:disabled{
 
 </div>
 
-<script>
-
-const API_URL="https://script.google.com/macros/s/AKfycbxxIMn8m03XNzrNkd75UONuwVBrgvox5TI0QKoOOtpCc8_UMKkHV1bv_58NgwmZ_amGKQ/exec";
-
-const emailInput=document.getElementById("email");
-const message=document.getElementById("message");
-const button=document.getElementById("downloadBtn");
-
-async function downloadCertificate(){
-
-    const email=emailInput.value.trim();
-
-    message.className="";
-    message.innerHTML="";
-
-    if(email===""){
-
-        message.className="error";
-        message.innerHTML="Silakan masukkan email peserta.";
-
-        emailInput.focus();
-
-        return;
-
-    }
-
-    button.disabled=true;
-
-    message.className="success";
-    message.innerHTML="Sedang membuat sertifikat...";
-
-    try{
-
-        const response=await fetch(
-
-            API_URL+
-            "?action=generateCertificate"+
-            "&email="+
-            encodeURIComponent(email)
-
-        );
-
-        const result=await response.json();
-
-        if(!result.success){
-
-            message.className="error";
-            message.innerHTML=result.message;
-
-            button.disabled=false;
-
-            return;
-
-        }
-
-        message.className="success";
-
-        message.innerHTML=
-        "Halo <b>"+result.nama+"</b><br>Sertifikat berhasil dibuat.<br>Mengunduh PDF...";
-
-        setTimeout(function(){
-
-            window.location.href=result.url;
-
-        },700);
-
-    }
-
-    catch(error){
-
-        console.error(error);
-
-        message.className="error";
-
-        message.innerHTML="Terjadi kesalahan saat menghubungi server.";
-
-    }
-
-    button.disabled=false;
-
-}
-
-emailInput.addEventListener("keypress",function(e){
-
-    if(e.key==="Enter"){
-
-        downloadCertificate();
-
-    }
-
-});
-
-</script>
+<script src="js/index.js"></script>
 
 </body>
 </html>
